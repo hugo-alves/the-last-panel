@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Last Panel · Internet Friends</title>
+  <meta name="description" content="Step inside the last panel of xkcd #3338 with an internet friend. Draw in the sky. Hold the same star together.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Last Panel · A multiplayer ending to xkcd #3338">
+  <meta property="og:description" content="The sky stays black and white until your friend arrives. Draw a constellation together and take home a comic.">
+  <meta property="og:image" content="/art/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two friends draw half a cat each. Their drawings meet as a constellation in a blue and purple sky.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/art/share.jpg">
+  <meta name="twitter:image:alt" content="Two friends draw half a cat each. Their drawings meet as a constellation in a blue and purple sky.">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="art/star.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="art/xkcd-script.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="night.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="comic.js"></script>
+  <script defer src="mp4.js"></script>
+  <script defer src="movie.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="stars" viewBox="0 0 58 44"><path d="M20 2Q19 17 8 17Q19 18 19 31Q21 18 31 17Q20 16 20 2ZM42 19Q42 28 35 29Q42 30 42 39Q43 30 50 29Q43 28 42 19Z"/><path d="M4 32v5m-3-2.5h6M39 6v5m-2.5-2.5h5"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 28 28"><path d="M3 10l5-.3 6-6 .3 20-6-5.5-5.3-.3Z M18 9q5 4.8.2 10M21.5 5.5q8.2 8 0 17"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 28 28"><path d="M3 10l5-.3 6-6 .3 20-6-5.5-5.3-.3Z M19 11l6 6m.3-6.4L19 17"/></symbol>
+    <symbol id="camera" viewBox="0 0 28 28"><path d="M3 8.5L9 8l1.3-3L18 5l1.6 3 5.7.4-.1 14.4L3 23Z"/><path d="M19 15.4a5 5 0 1 1-10-.1 5 5 0 1 1 10 .1Z"/><path d="M21.6 11h.7"/></symbol>
+    <symbol id="outbox" viewBox="0 0 28 28"><path d="M14 17 13.7 2.5 M8.7 7.4 13.7 2.5 19.4 7.2 M8.9 11.6 4.4 12 4 24.9 23.5 24.7 24 11.7 19.6 11.7"/></symbol>
+    <symbol id="friend" viewBox="0 0 31 28"><path d="M14 6.5a4.5 4.5 0 1 1-9 .1 4.5 4.5 0 1 1 9-.1ZM9.4 11L9 18l-3.2 7m3.2-7 3.8 7m-9-8 5.5-5.5L15 16M23 8v11m-5.5-5.4h11"/></symbol>
+    <symbol id="wave" viewBox="0 0 31 30"><path d="M15.5 6.8a5 5 0 1 1-10 .1 5 5 0 1 1 10-.1ZM10.5 12l-.6 7.4-4 8.3m4-8.3 4.6 8.2M5 19l5.5-6.6 6.7 3.3 4-6.1M20 4q5 .8 6.4 5m-3.9-8q5 .8 7.3 6.6"/></symbol>
+    <symbol id="send" viewBox="0 0 28 28"><path d="M2.5 12L25 3 18 25l-5.6-8.8Z M12.4 16.2L25 3"/></symbol>
+    <symbol id="close" viewBox="0 0 28 28"><path d="M6 5l16 18M22 5 6 22"/></symbol>
+    <symbol id="arrow" viewBox="0 0 38 20"><path d="M2 10q16-2 33-.5M26 2l9 7.5L25 18"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 3.5 20 12 5.4 21Z"/></symbol>
+    <symbol id="bubble" viewBox="0 0 28 28"><path d="M7 21Q2 18 3 12Q4 3 14 4Q25 3 25 12Q26 21 14 21L7 25Z M9 12h.2m4.5 0h.2m4.5 0h.2"/></symbol>
+  </svg>
+  <main id="room" hidden>
+    <canvas id="sky" tabindex="0" role="application" aria-label="Shared sky. Drag to draw. Hold the same star with a friend to start a shower. Use arrow keys to select a star and hold space. Press Enter to chat."></canvas>
+    <div id="tools" class="hud">
+      <button id="sound" class="icon" aria-label="Mute the night" title="Mute the night"><svg><use href="#sound-on"/></svg></button>
+      <button id="photo" class="icon" title="Take a postcard" aria-label="Take a postcard"><svg><use href="#camera"/></svg></button>
+      <button id="help" class="icon" title="How to play" aria-label="How to play">?</button>
+    </div>
+    <button class="hud" id="invite"><svg><use href="#friend"/></svg><span>Invite a friend</span></button>
+    <div id="bottom" class="hud">
+      <button id="waveBtn" class="icon" title="Wave" aria-label="Wave"><svg><use href="#wave"/></svg></button>
+      <form id="chat" autocomplete="off">
+        <input id="words" type="text" inputmode="text" enterkeyhint="send" aria-label="Say something" placeholder="Say something..." maxlength="60" autocomplete="off" spellcheck="true">
+        <button id="sendBtn" aria-label="Send" class="icon" disabled><svg><use href="#send"/></svg></button>
+      </form>
+    </div>
+    <div id="hint" aria-hidden="true"></div>
+    <button id="reveal" class="hud" hidden><svg><use href="#stars"/></svg>See your comic<svg><use href="#arrow"/></svg></button>
+  </main>
+  <section id="cover" aria-labelledby="title">
+    <div id="sheet">
+      <h1 id="title"><svg><use href="#stars"/></svg>The Last Panel<svg><use href="#stars"/></svg></h1>
+      <p class="dek">A multiplayer ending to xkcd #3338</p>
+      <button id="portal" aria-label="Step into the last panel">
+        <span id="strip">
+          <img src="art/3338.png" alt="Six friends leave their desks, drive out to a clearing and watch meteors among the birch trees." width="740" height="503" draggable="false">
+          <canvas id="paperSky" width="1480" height="550" aria-hidden="true"></canvas>
+        </span>
+        <span class="call"><span id="step">Step inside</span><svg><use href="#arrow"/></svg></span>
+      </button>
+      <p id="introError" role="alert" hidden></p>
+    </div>
+    <footer><a href="https://xkcd.com/3338/" target="_blank" rel="noopener noreferrer">Internet Friends</a> by Randall Munroe <span>·</span> <button id="credits">Credits</button></footer>
+  </section>
+  <canvas id="passage" hidden aria-hidden="true"></canvas>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <dialog id="modal">
+    <button class="icon" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+    <section id="guide" hidden>
+      <h2>Under the same sky</h2>
+      <p id="guideInvite">Send this room’s link to someone you miss. There’s space for six. Anyone with the link can come in.</p>
+      <p>Drag to draw a constellation. <strong>Hold the same star together</strong> for a second and watch your drawings take off in a meteor shower.</p>
+      <p>Tap a figure to wave. Write something and it appears above your head for a few seconds. The camera makes a postcard, or a comic after a shower. You can even animate it on supported browsers. Messages and links stay out of the pictures.</p>
+      <p class="keys">Use the arrows to choose a star. Hold Space to join a friend, or press P to hold a star for 15 seconds. Enter opens chat. H hides the controls.</p>
+      <button class="ink" id="back">Back to the sky</button>
+      <button class="under" id="fromGuide">Credits</button>
+    </section>
+    <section id="invitePanel" hidden>
+      <h2>Save someone a spot</h2>
+      <p id="inviteText">Send this link to an internet friend. Everyone who opens it will see the same sky, up to six of you.</p>
+      <div id="linkRow">
+        <input id="link" aria-label="Room link" readonly>
+        <button id="copy" class="ink">Copy link</button>
+      </div>
+      <button id="openOther" class="ink" hidden>Open a second window</button>
+      <button id="share" class="ink" hidden>Share invitation</button>
+      <p class="aside" id="shareInfo">No account needed. Messages fade away. The room empties when the last person leaves.</p>
+    </section>
+    <section id="postcard" hidden>
+      <div id="print"></div>
+      <div id="printActions">
+        <button class="under" id="switchPrint" hidden>See your comic</button>
+        <button class="ink" id="save">Save postcard</button>
+        <button class="icon" id="sharePrint" aria-label="Share image" title="Share image" hidden><svg><use href="#outbox"/></svg></button>
+      </div>
+      <button id="animatePrint" hidden><svg><use href="#play"/></svg><span id="movieLabel">Make it move</span><small>8s · MP4</small></button>
+      <p id="movieError" class="aside" role="alert" hidden>This browser couldn’t finish the movie. You can still save your comic.</p>
+      <p id="shareError" class="aside" role="alert" hidden>Sharing isn’t available here. You can still save the file.</p>
+    </section>
+    <section id="about" hidden>
+      <h2>The Last Panel</h2>
+      <p>An unofficial, noncommercial continuation of <a href="https://xkcd.com/3338/" target="_blank" rel="noopener noreferrer">xkcd #3338, <i>Internet Friends</i></a>, by Randall Munroe. The last two rows of the original comic appear at the entrance. <a href="https://xkcd.com/license.html" target="_blank" rel="noopener noreferrer">CC BY-NC 2.5</a>.</p>
+      <p>The lettering is <a href="https://github.com/ipython/xkcd-font" target="_blank" rel="noopener noreferrer">xkcd Script</a> by the IPython xkcd-font contributors, <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0</a>.</p>
+      <p>The moving sky, trees, figures, sound and multiplayer room were made by Hugo Alves with Astra.</p>
+      <p class="aside">There are no simulated friends here. Every other figure is another open window.</p>
+      <button class="ink" id="return">Got it</button>
+    </section>
+  </dialog>
+</body>
+</html>

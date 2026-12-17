@@ -1,0 +1,17 @@
+{
+  "name": "the-last-panel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A multiplayer ending to Internet Friends, xkcd #3338.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/rooms.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "standalone": "node production/standalone.mjs",
+    "test:offline": "node tests/standalone.mjs"
+  },
+  "dependencies": { "ws": "8.23.2" },
+  "devDependencies": { "playwright": "1.65.2" }
+}
